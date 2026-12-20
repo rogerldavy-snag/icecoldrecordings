@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice Cold Radio. New Music Tuesday. Ice Cold Recordings</title>
+<meta name="description" content="Ice Cold Radio. New Music Tuesday from Ice Cold Recordings in Brooklyn. Fresh HipHop, R and B, Soul, Pop, Dancehall and Afrobeats every week.">
+<style>
+  :root{
+    --bg:#04090f; --bg2:#081826; --surface:#0d1d2b; --surface2:#10283c;
+    --ink:#eaf6fb; --soft:#a8c8d8; --line:#1e3a4f;
+    --ice:#4cc3e8; --icebright:#67d7f7; --gold:#d9a44a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(76,195,232,.22), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(76,195,232,.12), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:22px 0 8px;
+  }
+  .brand{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;text-decoration:none}
+  .brand span{color:var(--icebright)}
+  .brand small{display:block;letter-spacing:.34em;font-size:.62rem;color:var(--soft);margin-top:3px}
+  .toplink{
+    text-decoration:none;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--soft);
+  }
+  .toplink:hover,.toplink:focus{color:var(--ink);border-color:var(--ice)}
+  .hero{padding:44px 0 30px}
+  .kicker{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--icebright);margin:0 0 14px;
+  }
+  h1{
+    font-family:"Archivo Black","Archivo",system-ui,sans-serif;
+    font-size:clamp(2.6rem,9vw,5.2rem);line-height:.98;margin:0 0 18px;text-transform:uppercase;
+  }
+  h1 .cold{color:var(--icebright)}
+  .lede{font-size:clamp(1.02rem,2.6vw,1.25rem);line-height:1.6;color:var(--soft);max-width:42rem;margin:0}
+  .lede strong{color:var(--ink)}
+  .weekbar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 18px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .weekbar .pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--soft)}
+  .weekbar .pill.live{color:#04121c;background:var(--icebright);border-color:var(--icebright);font-weight:700}
+  h2{
+    font-family:"Archivo Black","Archivo",system-ui,sans-serif;text-transform:uppercase;
+    font-size:clamp(1.5rem,5vw,2.2rem);margin:34px 0 6px;
+  }
+  .sub{color:var(--soft);line-height:1.6;margin:0 0 22px;max-width:44rem}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}.card.feature{grid-column:span 2}}
+  .card{
+    display:flex;flex-direction:column;gap:10px;text-decoration:none;
+    background:linear-gradient(160deg,var(--surface2),var(--surface));
+    border:1px solid var(--line);border-radius:18px;padding:22px;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .card:hover,.card:focus{
+    transform:translateY(-3px);border-color:var(--ice);
+    box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(103,215,247,.25);
+    outline:none;
+  }
+  .card .num{
+    font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--ice);
+    font-size:.8rem;letter-spacing:.3em;
+  }
+  .card .artist{font-size:.85rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+  .card .title{
+    font-family:"Archivo Black","Archivo",system-ui,sans-serif;
+    font-size:clamp(1.5rem,5.4vw,2rem);line-height:1.08;text-transform:uppercase;
+  }
+  .card.feature .title{font-size:clamp(2rem,6vw,3rem)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+  .meta span{
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.12em;
+    text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--soft);
+  }
+  .meta span.genre{color:var(--icebright);border-color:rgba(103,215,247,.45)}
+  .play{
+    display:inline-flex;align-items:center;gap:10px;margin-top:6px;
+    font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;color:var(--icebright);
+  }
+  .play .disc{
+    width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--icebright);color:#04121c;font-size:.8rem;
+    box-shadow:0 0 0 6px rgba(103,215,247,.14);
+  }
+  .funnel{
+    margin-top:48px;border:1px solid rgba(103,215,247,.4);border-radius:22px;
+    padding:clamp(24px,5vw,44px);
+    background:
+      radial-gradient(600px 300px at 90% 0%, rgba(103,215,247,.2), transparent 60%),
+      linear-gradient(160deg,#0c2438,#071524);
+  }
+  .funnel h2{margin-top:0}
+  .funnel .hook{font-size:clamp(1.15rem,3.4vw,1.5rem);line-height:1.5;font-weight:700;margin:0 0 18px;max-width:40rem}
+  .terms{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0}
+  @media(min-width:640px){.terms{grid-template-columns:1fr 1fr}}
+  .terms div{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(4,9,15,.45)}
+  .terms b{display:block;color:var(--icebright);letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;margin-bottom:6px}
+  .terms p{margin:0;color:var(--soft);line-height:1.55}
+  .split{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+  .split div{flex:1 1 120px;text-align:center;border:1px solid var(--line);border-radius:14px;padding:16px 8px;background:rgba(4,9,15,.45)}
+  .split .pct{font-family:"Archivo Black","Archivo",sans-serif;font-size:1.9rem;color:var(--icebright)}
+  .split .who{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:4px;line-height:1.5}
+  .fineprint{color:var(--soft);line-height:1.65;max-width:46rem}
+  .cta{
+    display:inline-block;margin-top:18px;background:var(--icebright);color:#04121c;
+    font-weight:900;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+    padding:16px 26px;border-radius:999px;font-size:.9rem;
+  }
+  .cta:hover,.cta:focus{background:#8fe3fa;outline:none}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:22px;color:var(--soft);line-height:1.7;font-size:.92rem}
+  footer a{color:var(--icebright)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://icecoldrecordings.com/">Ice Cold <span>Recordings</span><small>Brooklyn New York</small></a>
+    <a class="toplink" href="#submit">Submit music</a>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">Ice Cold Radio</p>
+    <h1>New Music <span class="cold">Tuesday</span></h1>
+    <p class="lede">Every Tuesday we line up the fresh releases moving in our lane. <strong>HipHop. R&amp;B. Soul. Pop. Dancehall. Afrobeats.</strong> Tap a card and the music opens on the official release page. No filler. Just the records worth your week.</p>
+    <div class="weekbar">
+      <span class="pill live">Week of December 22 2026</span>
+      <span class="pill">Seven new releases</span>
+      <span class="pill">Updated every Tuesday</span>
+    </div>
+  </section>
+
+  <main>
+    <h2>This week on Ice Cold Radio</h2>
+    <p class="sub">Big names and next up names on one list. That is the point. The door they walked through is the same door open to you below.</p>
+
+    <div class="grid">
+      <a class="card feature" href="https://open.spotify.com/album/7zpGwx2CIFkr5Ac54Htiw0" target="_blank" rel="noopener">
+        <span class="num">01</span>
+        <span class="artist">Jeezy and Metro Boomin</span>
+        <span class="title">Abominable</span>
+        <span class="meta"><span class="genre">HipHop</span><span>Album</span><span>Released December 18 2026</span></span>
+        <span class="play"><span class="disc">&#9654;</span> Listen now</span>
+      </a>
+
+      <a class="card" href="https://open.spotify.com/album/2en2BQ8P2J37zcVnFibDpc" target="_blank" rel="noopener">
+        <span class="num">02</span>
+        <span class="artist">Mariah the Scientist</span>
+        <span class="title">Hearts Sold Separately Live</span>
+        <span class="meta"><span class="genre">R&amp;B</span><span>Live album</span><span>Released December 18 2026</span></span>
+        <span class="play"><span class="disc">&#9654;</span> Listen now</span>
+      </a>
+
+      <a class="card" href="https://www.qobuz.com/us-en/album/the-sun-vybz-kartel/m8et3zkmvc6xb" target="_blank" rel="noopener">
+        <span class="num">03</span>
+        <span class="artist">Vybz Kartel</span>
+        <span class="title">The Sun</span>
+        <span class="meta"><span class="genre">Dancehall</span><span>Album</span><span>Released December 18 2026</span></span>
+        <span class="play"><span class="disc">&#9654;</span> Listen now</span>
+      </a>
+
+      <a class="card" href="https://open.spotify.com/track/5TiQQhsy3Xv3jUkBayKCV3" target="_blank" rel="noopener">
+        <span class="num">04</span>
+        <span class="artist">Summer Walker featuring Eric Bellinger</span>
+        <span class="title">Present</span>
+        <span class="meta"><span class="genre">R&amp;B</span><span>Single</span><span>Released December 18 2026</span></span>
+        <span class="play"><span class="disc">&#9654;</span> Listen now</span>
+      </a>
+
+      <a class="card" href="https://open.spotify.com/album/6Kwg6UwuY6i5ds22C2oo0h" target="_blank" rel="noopener">
+        <span class="num">05</span>
+        <span class="artist">Qui</span>
+        <span class="title">Pretty Strokes</span>
+        <span class="meta"><span class="genre">R&amp;B Soul</span><span>Album</span><span>Released December 18 2026</span></span>
+        <span class="play"><span class="disc">&#9654;</span> Listen now</span>
+      </a>
+
+      <a class="card" href="https://open.spotify.com/track/3VLrWAUHNJLZH8O8ZfOl90" target="_blank" rel="noopener">
+        <span class="num">06</span>
+        <span class="artist">Seyi Vibez featuring Burna Boy</span>
+        <span class="title">Korin</span>
+        <span class="meta"><span class="genre">Afrobeats</span><span>Single</span><span>Released December 18 2026</span></span>
+        <span class="play"><span class="disc">&#9654;</span> Listen now</span>
+      </a>
+
+      <a class="card" href="https://open.spotify.com/track/06d7f5gyTRhrLgNXUCeBki" target="_blank" rel="noopener">
+        <span class="num">07</span>
+        <span class="artist">Loe Shimmy</span>
+        <span class="title">Off The Ground</span>
+        <span class="meta"><span class="genre">HipHop</span><span>Single</span><span>Released December 14 2026</span></span>
+        <span class="play"><span class="disc">&#9654;</span> Listen now</span>
+      </a>
+    </div>
+
+    <section class="funnel" id="submit">
+      <p class="kicker">Artists. Your move.</p>
+      <h2>Your project could be next</h2>
+      <p class="hook">Don&rsquo;t let another Tuesday go by. This could be your project listed on our weekly release update.</p>
+      <p class="fineprint">Ice Cold Recordings is signing finished and release ready artists for our 2027 roster. HipHop and Rap. R&amp;B and Soul. Pop. We move with On Top Records and Virgin Music Group distribution behind the release.</p>
+
+      <div class="split" aria-label="Revenue split">
+        <div><div class="pct">60%</div><div class="who">Artist</div></div>
+        <div><div class="pct">20%</div><div class="who">Ice Cold Recordings</div></div>
+        <div><div class="pct">20%</div><div class="who">On Top Records and Virgin Music Group</div></div>
+      </div>
+
+      <div class="terms">
+        <div><b>Unreleased music only</b><p>Your project must not already be out on streaming or sitting with another distributor. We release it fresh and we release it right.</p></div>
+        <div><b>Masters stay with you</b><p>You keep your masters. Digital only. Your music stays up and keeps working for you.</p></div>
+        <div><b>Straight terms</b><p>No advance and no marketing budget. We say it plain so nobody wastes time.</p></div>
+        <div><b>No empty promises</b><p>We never promise playlist pitching, radio pitching or sync pitching. What we bring is real distribution and a label that moves.</p></div>
+      </div>
+
+      <p class="fineprint">Send a private listening link, your socials, your monthly listener count if you have one, and written word that the project is unreleased, free of any distributor, and that you control your masters. Samples must be cleared.</p>
+      <a class="cta" href="mailto:icecoldrecordings@gmail.com?subject=Ice%20Cold%20Radio%20submission%20unreleased%20music">Submit your unreleased music</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ice Cold Radio is the weekly release update from <a href="https://icecoldrecordings.com/">Ice Cold Recordings</a>, Brooklyn, New York. Every card opens the official release page. Music belongs to its owners.</p>
+    <p>Peace. Divine Davy. Ice Cold Recordings.</p>
+  </footer>
+</div>
+<script>(function(){try{fetch("https://abacus.jasoncameron.dev/hit/ice-cold-radio/visits",{mode:"cors",keepalive:true}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>
